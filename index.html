@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kurze Studie: Wie wirken Informationen aus dem Netz?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f2ee;color:#1b1b1b;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+.balken{height:4px;background:#dcd8d0;border-radius:4px;margin-bottom:28px}
+.balken i{display:block;height:100%;width:33.3%;background:#1b1b1b;border-radius:4px;transition:width .25s}
+h1{font-size:clamp(1.55rem,6vw,2.1rem);line-height:1.2;margin:0 0 18px;letter-spacing:-.01em}
+section{display:none}section.an{display:block}
+.vor{white-space:pre-line}
+.vor,.karte,.blatt{margin:0 0 22px}
+.karte{background:#fff;border-radius:14px;padding:20px 16px 16px;border:1px solid #e3dfd7}
+label.ja{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+label.ja input{width:24px;height:24px;margin:1px 0 0;flex:none;accent-color:#1b1b1b}
+fieldset{border:1px solid #e3dfd7;margin:0 0 16px;min-width:0}
+legend{float:left;width:100%;padding:0;margin:0 0 14px;font-weight:600;line-height:1.4}
+.skala{clear:both;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.skala label{position:relative;cursor:pointer}
+.skala input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.skala span{display:grid;place-items:center;height:48px;border:1.5px solid #8b867c;border-radius:10px;font-weight:600;background:#fff}
+.skala input:checked+span{background:#1b1b1b;border-color:#1b1b1b;color:#fff}
+.skala input:focus-visible+span{outline:3px solid #2f6fed;outline-offset:2px}
+.pole{display:flex;justify-content:space-between;font-size:.88rem;color:#55514a;margin-top:8px}
+.fehlt{border-color:#b3261e}
+.meldung{color:#b3261e;font-weight:600;margin:0 0 16px}.meldung:empty{display:none}
+#alter{font:inherit;width:110px;padding:10px 12px;border:1.5px solid #8b867c;border-radius:10px;display:block;margin-top:8px}
+.knoepfe{display:flex;gap:10px}
+button{font:inherit;font-weight:600;border-radius:999px;padding:14px 28px;border:1.5px solid #1b1b1b;background:#1b1b1b;color:#fff;cursor:pointer}
+button.zurueck{background:none;color:#1b1b1b}button:disabled{opacity:.55;cursor:default}
+.blatt{background:#fff;border:1px solid #d9d5cc;padding:clamp(20px,6vw,52px) clamp(16px,6vw,52px);font:clamp(15.5px,2.2vw,17px)/1.45 Arial,Helvetica,sans-serif}
+.top{border-top:1px solid #777;padding-top:22px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.marke{display:flex;gap:12px;align-items:center;color:#444}.marke svg{width:44px;height:44px;flex:none}
+.marke b{font-weight:400;font-size:clamp(15px,3.2vw,20px);line-height:1.2}
+.adr{font-size:12px;line-height:1.45;color:#444;white-space:nowrap}.adr small{display:block;font-size:10px;color:#777}
+.blatt h2{font-size:1.06em;margin:34px 0 16px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 22px;font-size:.88em;line-height:1.35}
+dt{font-weight:700;color:#666}dd{margin:0}
+.blatt p{margin:0 0 14px;hyphens:auto}.blatt p:last-child{margin:0}
+@media(max-width:480px){dl{grid-template-columns:1fr;gap:1px}dd{margin-bottom:8px}}
+</style></head><body><main>
+<div class="balken"><i id="balken"></i></div>
+
+<section id="s1" class="an">
+  <h1>Kurze Studie: Wie wirken Informationen aus dem Netz?</h1>
+  <p class="vor">Hallo! Wir sind Studierende der Universität der Künste Berlin und untersuchen im Seminar „Methoden der Kommunikationspsychologie“, wie Menschen Informationen einschätzen.
+
+Du liest gleich ein kurzes Dokument und bewertest danach fünf Aussagen. Das dauert etwa 3 Minuten. Die Teilnahme ist freiwillig und anonym, du kannst jederzeit abbrechen. Am Ende erfährst du, worum es genau ging.</p>
+  <div class="karte"><label class="ja"><input type="checkbox" id="ja"><span>Ich bin mindestens 18 Jahre alt und nehme freiwillig teil.</span></label></div>
+  <p class="meldung" id="m1" role="alert"></p>
+  <button id="weiter1">Weiter</button>
+</section>
+
+<section id="s2">
+  <h1>Das Dokument</h1>
+  <p class="vor" id="einleitung"></p>
+  <article class="blatt">
+<div class="top">
+  <div class="marke">
+    <svg width="54" height="54" viewBox="0 0 54 54" fill="none" stroke="#444" stroke-width="3"><circle cx="27" cy="27" r="24"/><path d="M15 34V20M23 34V14M31 34V24M39 34V18"/></svg>
+    <b>Bundesstelle für digitale<br>Verbraucherfragen</b>
+  </div>
+  <div class="adr"><small>REFERAT</small>Digitale Dienste<br>Berlin</div>
+</div>
+<h2>LAGEBEWERTUNG</h2>
+<dl>
+<dt>BETREFF</dt><dd>Lagebewertung: Weitergabe von Gesundheitsinformationen aus KI-Assistenzsystemen an die Versicherungswirtschaft</dd>
+<dt>AKTENZEICHEN</dt><dd>STUD/DS-KI/2026/11</dd>
+<dt>DATUM / STAND</dt><dd>November 2026</dd>
+</dl>
+<p>Es liegen belastbare Hinweise vor, dass Talvarion die Gespräche mit seinem KI-Assistenten „Talva“ gezielt nach Gesundheitsinformationen auswertet und diese an Dritte weitergibt. „Talva“ wird weltweit von über 600 Millionen Menschen wöchentlich genutzt, im Bundesgebiet von schätzungsweise mehr als 20 Millionen. Ein erheblicher Teil der Dialoge betrifft Symptome, Medikamente oder psychische Belastungen. Viele Nutzende teilen dort Informationen, die sie weder ihrer Ärztin noch ihren Angehörigen anvertrauen würden.</p>
+<p>Ein ehemaliger Mitarbeiter hat interne Unterlagen übergeben. Nach seinen Angaben ordnet Talvarion die Nutzerkonten seit 2024 im Rahmen des Programms „Atlas“ fortlaufend Gesundheitskategorien wie „Angst/Schlaf“, „Herz-Kreislauf“ oder „Abhängigkeit“ zu. Die Namen werden dabei entfernt. Gerätekennung, Postleitzahlbereich und Geburtsjahr bleiben jedoch erhalten, sodass sich die Betroffenen ohne großen Aufwand wieder identifizieren lassen.</p>
+<p>Die Daten gehen an den Datenhändler Kestrel Data Solutions in Dublin. Kestrel ergänzt sie unter anderem um Daten aus Fitness-Apps und Bonitätsauskünften und verkauft die daraus berechneten Risikoscores an Versicherer. Die Valtera Versicherungsgruppe setzt solche Scores offenbar bereits testweise bei Berufsunfähigkeits- und Zusatzversicherungen ein. Die Versicherer erhalten keine Chatinhalte, sondern nur eine Zahl. Für die Betroffenen bleibt der Zusammenhang dadurch unsichtbar.</p>
+<p>Bislang wurden 43 Beschwerden ausgewertet. Ein typischer Fall: Eine 34-Jährige ohne dokumentierte Vorerkrankungen erhielt für eine Berufsunfähigkeitsversicherung einen Risikozuschlag von 38 Prozent, psychische Erkrankungen wurden ausgeschlossen. Über ihre Panikattacken hatte sie nach eigener Aussage ausschließlich mit „Talva“ gesprochen.</p>
+<p>Talvarion bestreitet, „personenbezogene Daten“ zu verkaufen. Die Weitergabe pseudonymisierter Daten schließt diese Formulierung jedoch nicht aus, und Nachfragen dazu blieben unbeantwortet. Ein schwerwiegender Verstoß gegen die DSGVO ist wahrscheinlich. Da sich der Zusammenhang im Einzelfall kaum nachweisen lässt, haben Betroffene faktisch keine Möglichkeit, sich zu wehren.</p>
+<p>Empfohlen werden ein förmliches Auskunftsverfahren gegenüber Talvarion und Kestrel, die Prüfung der Antragsverfahren der betroffenen Versicherer und die Abstimmung mit den europäischen Aufsichtsbehörden.</p>
+  </article>
+  <button id="weiter2">Weiter</button>
+</section>
+
+<section id="s3">
+  <h1>Deine Einschätzung</h1>
+  <p class="vor" id="hinweis"></p>
+  <div id="aussagen"></div>
+  <div class="karte"><label><b id="alterText"></b><input id="alter" inputmode="numeric" maxlength="3" autocomplete="off"></label></div>
+  <p class="meldung" id="m3" role="alert"></p>
+  <div class="knoepfe"><button class="zurueck" id="zurueck">Zurück</button><button id="senden">Senden</button></div>
+</section>
+
+<section id="s4">
+  <h1>Auflösung</h1>
+  <p class="vor" id="aufklaerung"></p>
+</section>
+</main>
+<script>
+const API = location.hostname === "localhost" ? "/api"
+  : "https://script.google.com/macros/s/AKfycbzUWbCiVHCYvRNsIPW5ovnumSUy8szV7QdEEG__Peek8boW8dmf5rjTE276fz7NAZHB7w/exec";
+const $ = id => document.getElementById(id);
+const id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, "0")).join("");
+let S = null;
+
+// Ohne Google-Cookies, damit mehrere angemeldete Google-Konten nicht stören.
+const hole = async (url, opt) => {
+  const r = await fetch(url, { credentials: "omit", ...opt });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+};
+function zeige(n) {
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("an", s.id === "s" + n));
+  $("balken").style.width = Math.min(n, 3) * 33.34 + "%";
+  scrollTo(0, 0);
+}
+async function mitKnopf(k, text, f) {
+  const alt = k.textContent; k.disabled = true; k.textContent = text;
+  try { await f(); } finally { k.disabled = false; k.textContent = alt; }
+}
+
+$("weiter1").onclick = () => {
+  $("m1").textContent = "";
+  if (!$("ja").checked) { $("m1").textContent = "Bitte bestätige zuerst dein Einverständnis."; return; }
+  mitKnopf($("weiter1"), "Einen Moment …", async () => {
+    try { if (!S) { S = await hole(API + "?api=start"); baue(); } zeige(2); }
+    catch (e) { S = null; $("m1").textContent = "Das hat nicht geklappt. Bitte versuch es noch einmal."; }
+  });
+};
+function baue() {
+  $("einleitung").textContent = S.einleitung; $("hinweis").textContent = S.hinweis; $("alterText").textContent = S.alter;
+  S.aussagen.forEach((t, i) => {
+    const f = document.createElement("fieldset"); f.className = "karte";
+    const l = document.createElement("legend"); l.textContent = t; f.append(l);
+    const s = document.createElement("div"); s.className = "skala";
+    for (let n = 1; n <= 7; n++) {
+      const lab = document.createElement("label"), inp = document.createElement("input"), sp = document.createElement("span");
+      inp.type = "radio"; inp.name = "a" + i; inp.value = n; sp.textContent = n;
+      inp.setAttribute("aria-label", n + (n === 1 ? " – " + S.von : n === 7 ? " – " + S.bis : ""));
+      inp.onchange = () => f.classList.remove("fehlt");
+      lab.append(inp, sp); s.append(lab);
+    }
+    const p = document.createElement("div"); p.className = "pole";
+    [S.von, S.bis].forEach(x => { const e = document.createElement("span"); e.textContent = x; p.append(e); });
+    f.append(s, p); $("aussagen").append(f);
+  });
+}
+$("weiter2").onclick = () => zeige(3);
+$("zurueck").onclick = () => zeige(2);
+$("senden").onclick = () => {
+  const m = $("m3"); m.textContent = "";
+  const felder = [...document.querySelectorAll("#aussagen fieldset")];
+  const antworten = felder.map(f => { const c = f.querySelector("input:checked"); f.classList.toggle("fehlt", !c); return c ? +c.value : 0; });
+  if (antworten.includes(0)) { m.textContent = "Bitte bewerte alle fünf Aussagen."; felder[antworten.indexOf(0)].scrollIntoView({ block: "center" }); return; }
+  const alter = $("alter").value.trim();
+  if (alter && !(/^\d+$/.test(alter) && +alter >= 18 && +alter <= 110)) { m.textContent = "Bitte gib dein Alter als Zahl ab 18 an oder lass das Feld leer."; return; }
+  mitKnopf($("senden"), "Wird gesendet …", async () => {
+    try {
+      const r = await hole(API, { method: "POST", body: JSON.stringify({ id, gruppe: S.gruppe, einverstanden: true, antworten, alter }) });
+      if (!r.ok) throw new Error(r.fehler);
+      $("aufklaerung").textContent = r.aufklaerung; zeige(4);
+    } catch (e) { m.textContent = "Senden hat nicht geklappt. Deine Antworten sind noch da, bitte versuch es noch einmal."; }
+  });
+};
+</script></body></html>
