@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Umfrage – Stand</title>
+<style>
+:root{color-scheme:light;--grund:#f4f2ee;--karte:#fff;--rand:#e3dfd7;--text:#1b1b1b;--leise:#5f5b54;--linie:#e8e5df;--spur:#e6e2da;--A:#257de0;--B:#f47230}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--grund:#101010;--karte:#191919;--rand:#2e2e2e;--text:#efefef;--leise:#a8a8a8;--linie:#2b2b2b;--spur:#333;--A:#338ced;--B:#e76624}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--grund);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:920px;margin:0 auto;padding:24px 16px 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+h1{font-size:1.35rem;line-height:1.2;margin:0;letter-spacing:-.01em}
+h2{font-size:1.05rem;line-height:1.35;margin:0 0 4px}
+h3{font-size:.98rem;line-height:1.35;margin:0 0 10px;font-weight:600}
+p{margin:0}.leise{color:var(--leise);font-size:.9rem}
+button{font:inherit;font-weight:600;font-size:.92rem;border-radius:999px;padding:10px 18px;border:1.5px solid var(--text);background:none;color:var(--text);cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--A);outline-offset:2px}
+.karte{background:var(--karte);border:1px solid var(--rand);border-radius:14px;padding:18px 16px;margin-bottom:14px;min-width:0}
+.zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:640px){.zwei{grid-template-columns:minmax(0,1fr);gap:0}}
+#inhalt{transition:opacity .2s}#inhalt.laedt{opacity:.55}
+.held{font-size:3.4rem;font-weight:650;line-height:1.05;letter-spacing:-.02em}
+.held small{font-size:1.1rem;font-weight:500;letter-spacing:0;color:var(--leise)}
+.fortschritt{position:relative;height:10px;border-radius:10px;background:var(--spur);margin:16px 0 6px}
+.fortschritt i{display:block;height:100%;border-radius:10px;background:var(--text);min-width:4px}
+.fortschritt b{position:absolute;top:-4px;height:18px;border-left:1.5px dashed var(--leise)}
+.marken{position:relative;height:1.4rem;font-size:.82rem;color:var(--leise)}
+.marken span{position:absolute;white-space:nowrap}
+.legende{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem;margin:6px 0 12px}
+.punkt{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.A{--c:var(--A)}.B{--c:var(--B)}
+.teile{display:flex;gap:2px;height:28px;margin:12px 0 10px}
+.teile div{background:var(--c);border-radius:4px;color:#fff;font-weight:600;font-size:.88rem;padding:0 9px;line-height:28px;min-width:0}
+.teile .B{color:#191919}
+.saeulen{position:relative;margin-left:26px;height:150px;display:flex;align-items:flex-end}
+.gitter{position:absolute;left:0;right:0;border-top:1px solid var(--linie)}
+.gitter span{position:absolute;right:100%;margin-right:7px;top:-.7em;font-size:.76rem;line-height:1.4em;color:var(--leise);font-variant-numeric:tabular-nums}
+.platz{position:relative;flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;border-radius:4px}
+.platz:hover,.platz:focus{background:color-mix(in srgb,var(--text) 6%,transparent)}
+.platz i{display:block;flex:0 1 30%;max-width:20px;min-width:3px;background:var(--c);border-radius:4px 4px 0 0}
+.stapel{flex:0 1 24px;min-width:4px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.stapel i{flex:none;width:100%;max-width:none;border-radius:0}.stapel i:first-of-type{border-radius:4px 4px 0 0}
+.stapel em{font-style:normal;font-size:.8rem;font-weight:600;text-align:center;line-height:1.3;white-space:nowrap;align-self:center}
+.achse{display:flex;margin-left:26px;padding-top:5px;font-size:.78rem;color:var(--leise)}
+.achse span{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;overflow:visible;display:flex;justify-content:center}
+.pole{display:flex;justify-content:space-between;margin-left:26px;font-size:.78rem;color:var(--leise)}
+.zeile{padding:12px 0;border-top:1px solid var(--linie)}
+.zeile:first-of-type{border-top:0}
+.zeile .kopf{display:flex;justify-content:space-between;gap:14px;align-items:baseline;line-height:1.35}
+.werte{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}.werte span+span{margin-left:12px}
+.skala{position:relative;height:34px;margin:6px 8px 0}
+.skala u{position:absolute;top:0;bottom:0;border-left:1px solid var(--linie)}
+.skala i{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--karte)}
+.skala i.A{top:10px}.skala i.B{top:24px}
+.zahlen{position:relative;height:1.3rem;margin:2px 8px 0;font-size:.78rem;color:var(--leise)}
+.zahlen span{position:absolute;transform:translateX(-50%)}
+.hinweis{border-left:3px solid var(--text);padding:2px 0 2px 12px;margin:0 0 14px;font-size:.93rem}
+details summary{cursor:pointer;font-weight:600}
+.rollen{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums;width:100%}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--linie);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:190px}th:nth-child(2),td:nth-child(2){text-align:left}
+th{font-weight:600;color:var(--leise)}
+#tipp{position:fixed;z-index:9;pointer-events:none;background:var(--karte);color:var(--text);border:1px solid var(--rand);border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.18);padding:8px 12px;font-size:.88rem;line-height:1.45;max-width:240px}
+#tipp div::before{content:"";display:inline-block;width:12px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:7px}
+#tipp small{display:block;color:var(--leise)}
+#meldung:empty{display:none}
+[hidden]{display:none!important}
+</style></head><body><main>
+<header><h1>Stand der Umfrage</h1><button id="neu" type="button">Aktualisieren</button></header>
+<p class="karte" id="meldung" role="status">Wird geladen …</p>
+<div id="inhalt" hidden></div>
+<div id="tipp" hidden></div>
+</main>
+<script>
+const API = location.hostname === "localhost" ? "/api" : "https://script.google.com/macros/s/AKfycbzUWbCiVHCYvRNsIPW5ovnumSUy8szV7QdEEG__Peek8boW8dmf5rjTE276fz7NAZHB7w/exec";
+const $ = id => document.getElementById(id), G = ["A", "B"];
+const el = (tag, klasse, text, ...kinder) => { const e = document.createElement(tag); if (klasse) e.className = klasse; if (text != null) e.textContent = text; e.append(...kinder); return e; };
+const mal = (n, eins, viele) => n + " " + (n === 1 ? eins : viele);
+const komma = (x, s = 1) => x == null ? "–" : x.toFixed(s).replace(".", ",");
+const summe = a => a.reduce((x, y) => x + y, 0);
+const mittel = h => summe(h) ? summe(h.map((c, i) => c * (i + 1))) / summe(h) : null;
+const streuung = h => { const n = summe(h), m = mittel(h); return n > 1 ? Math.sqrt(summe(h.map((c, i) => c * (i + 1 - m) ** 2)) / (n - 1)) : null; };
+const uhr = (t, o) => new Date(t).toLocaleString("de-DE", { timeZone: "Europe/Berlin", ...o });
+const teil = (teile, ganz) => ganz ? Math.round(teile / ganz * 100) : 0;
+
+/* Hinweisfeld bei Maus, Tippen und Tastatur */
+function tipp(ziel, titel, zeilen) {
+  ziel.tabIndex = 0; ziel.setAttribute("role", "img");
+  ziel.setAttribute("aria-label", titel + ": " + zeilen.map(z => z[1] + " " + z[2]).join(", "));
+  const auf = () => {
+    const t = $("tipp"); t.replaceChildren(el("small", "", titel), ...zeilen.map(([g, w, name]) => el("div", g, null, el("b", "", w), " " + name)));
+    t.hidden = false;
+    const r = ziel.getBoundingClientRect(), b = t.getBoundingClientRect();
+    t.style.left = Math.max(8, Math.min(innerWidth - b.width - 8, r.left + r.width / 2 - b.width / 2)) + "px";
+    t.style.top = (r.top - b.height - 8 > 0 ? r.top - b.height - 8 : r.bottom + 8) + "px";
+  };
+  const zu = () => { $("tipp").hidden = true; };
+  ziel.onpointerenter = ziel.onfocus = ziel.onclick = auf; ziel.onpointerleave = ziel.onblur = zu;
+}
+addEventListener("scroll", () => { $("tipp").hidden = true; }, { passive: true });
+
+function legende(d) { return el("div", "legende", null, ...G.map(g => el("span", g, null, el("span", "punkt"), "Gruppe " + g + ": " + d.gruppen[g]))); }
+function achsenmax(m) { const s = [1, 2, 5, 10, 20, 50, 100, 200].find(x => m / x <= 4) || 500; return { schritt: s, max: Math.max(s, Math.ceil(m / s) * s) }; }
+function gitter(feld, a) {
+  for (let w = 0; w <= a.max; w += a.schritt) { const l = el("div", "gitter", null, el("span", "", w)); l.style.bottom = w / a.max * 100 + "%"; feld.append(l); }
+}
+
+function fortschritt(d) {
+  const n = d.n.A + d.n.B, [min, max] = d.ziel, k = el("section", "karte");
+  const held = el("div", "held", n + " "); held.append(el("small", "", n === 1 ? "Antwort" : "Antworten"));
+  const b = el("div", "fortschritt"), i = el("i"), m = el("b"); i.style.width = Math.min(100, n / max * 100) + "%"; m.style.left = min / max * 100 + "%"; b.append(i, m);
+  b.setAttribute("role", "img"); b.setAttribute("aria-label", n + " von mindestens " + min + " Antworten");
+  const t = el("div", "marken"), s1 = el("span", "", "Ziel ab " + min), s2 = el("span", "", max);
+  s1.style.cssText = "right:" + (100 - min / max * 100) + "%;transform:translateX(50%)"; s2.style.right = 0; t.append(s1, s2);
+  k.append(held, b, t, el("p", "leise", n < min ? "Noch " + (min - n) + " bis zum Mindestziel." : n < max ? "Mindestziel erreicht." : "Ziel vollständig erreicht."));
+  return k;
+}
+function verteilung(d) {
+  const n = d.n.A + d.n.B, k = el("section", "karte", null, el("h2", "", "Aufteilung A und B"));
+  const b = el("div", "teile");
+  G.forEach(g => { if (!d.n[g]) return; const p = teil(d.n[g], n), x = el("div", g, p >= 12 ? p + " %" : ""); x.style.flex = d.n[g] + " 1 0"; tipp(x, "Gruppe " + g, [[g, String(d.n[g]), "Antworten (" + p + " %)"]]); b.append(x); });
+  const l = el("div", "legende", null, ...G.map(g => el("span", g, null, el("span", "punkt"), el("b", "", d.n[g]), " " + d.gruppen[g] + " (" + g + ")")));
+  k.append(b, l, el("p", "leise", "Letzte Antwort: " + (d.letzte ? uhr(d.letzte, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + " Uhr" : "noch keine")));
+  if (d.alter.n) k.append(el("p", "leise", "Alter im Schnitt: " + komma(d.alter.mittel) + " Jahre (" + mal(d.alter.n, "Angabe", "Angaben") + ")"));
+  return k;
+}
+function proTag(d) {
+  const k = el("section", "karte", null, el("h2", "", "Antworten pro Tag"), legende(d));
+  const je = Object.fromEntries(d.tage.map(t => [t.tag, t])), tage = [];
+  const heute = new Date(d.zeit).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+  for (let t = new Date(d.tage[0].tag + "T12:00Z"); ; t.setUTCDate(t.getUTCDate() + 1)) { const s = t.toISOString().slice(0, 10); if (s > heute) break; tage.push(je[s] || { tag: s, A: 0, B: 0 }); }
+  const a = achsenmax(Math.max(...tage.map(t => t.A + t.B))), feld = el("div", "saeulen"), achse = el("div", "achse"), jede = Math.ceil(tage.length / 7);
+  feld.style.marginTop = "22px"; gitter(feld, a);
+  tage.forEach((t, i) => {
+    const p = el("div", "platz"), s = el("div", "stapel"), datum = new Date(t.tag + "T12:00Z");
+    if (tage.length <= 12 && t.A + t.B) s.append(el("em", "", t.A + t.B));
+    ["B", "A"].forEach(g => { if (t[g]) { const x = el("i", g); x.style.height = "calc(" + t[g] / a.max * 100 + "% - " + (t.A && t.B ? 1 : 0) + "px)"; s.append(x); } });
+    p.append(s); tipp(p, uhr(datum, { weekday: "long", day: "numeric", month: "long" }), G.map(g => [g, String(t[g]), d.gruppen[g]])); feld.append(p);
+    achse.append(el("span", "", (tage.length - 1 - i) % jede ? "" : uhr(datum, { day: "numeric", month: "numeric" })));
+  });
+  k.append(feld, achse); return k;
+}
+function mittelwerte(d) {
+  const k = el("section", "karte", null, el("h2", "", "Durchschnitt pro Aussage"), el("p", "leise", "1 = " + d.von + ", 7 = " + d.bis), legende(d));
+  const pos = w => (w - 1) / 6 * 100 + "%";
+  d.fragen.forEach(f => {
+    const s = el("div", "skala");
+    for (let w = 1; w <= 7; w++) { const u = el("u"); u.style.left = pos(w); s.append(u); }
+    G.forEach(g => { const m = mittel(f[g]); if (m != null) { const i = el("i", g); i.style.left = pos(m); s.append(i); } });
+    tipp(s, f.text, G.map(g => [g, komma(mittel(f[g]), 2), d.gruppen[g] + " (SD " + komma(streuung(f[g]), 2) + ")"]));
+    k.append(el("div", "zeile", null, el("div", "kopf", null, el("span", "", f.text), el("span", "werte", null, ...G.map(g => el("span", g, null, el("span", "punkt"), komma(mittel(f[g])))))), s));
+  });
+  const z = el("div", "zahlen"); for (let w = 1; w <= 7; w++) { const x = el("span", "", w); x.style.left = pos(w); z.append(x); }
+  k.append(z); return k;
+}
+function haeufigkeit(d) {
+  const k = el("section", "karte", null, el("h2", "", "So wurde geantwortet"), el("p", "leise", "Anzahl der Personen pro Skalenwert"), legende(d)), r = el("div", "zwei");
+  const a = achsenmax(Math.max(1, ...d.fragen.flatMap(f => [...f.A, ...f.B])));
+  d.fragen.forEach(f => {
+    const feld = el("div", "saeulen"), achse = el("div", "achse"); feld.style.height = "110px"; gitter(feld, a);
+    for (let w = 0; w < 7; w++) {
+      const p = el("div", "platz"); G.forEach(g => { const i = el("i", g); i.style.height = f[g][w] / a.max * 100 + "%"; p.append(i); });
+      tipp(p, "Wert " + (w + 1), G.map(g => [g, String(f[g][w]), d.gruppen[g]])); feld.append(p); achse.append(el("span", "", w + 1));
+    }
+    const box = el("div", "", null, el("h3", "", f.text), feld, achse, el("div", "pole", null, el("span", "", d.von), el("span", "", d.bis)));
+    box.style.margin = "12px 0"; box.style.display = "flex"; box.style.flexDirection = "column"; box.querySelector("h3").style.marginBottom = "auto"; feld.style.marginTop = "14px"; r.append(box);
+  });
+  k.append(r); return k;
+}
+function tabelle(d) {
+  const t = el("table"), kopf = el("tr"); ["Aussage", "Gruppe", "n", "Mittel", "SD", 1, 2, 3, 4, 5, 6, 7].forEach(x => kopf.append(el("th", "", x))); t.append(el("thead", "", null, kopf));
+  const b = el("tbody"); d.fragen.forEach(f => G.forEach((g, i) => { const z = el("tr"); [i ? "" : f.text, d.gruppen[g], summe(f[g]), komma(mittel(f[g]), 2), komma(streuung(f[g]), 2), ...f[g]].forEach(x => z.append(el("td", "", x))); b.append(z); })); t.append(b);
+  return el("details", "karte", null, el("summary", "", "Alle Zahlen als Tabelle"), el("div", "rollen", null, t));
+}
+
+let laeuft = false, da = false;
+async function laden() {
+  const k = decodeURIComponent(location.hash.slice(1));
+  if (!k) { $("meldung").textContent = "Dieser Link ist unvollständig. Bitte öffne den ganzen Link, den du bekommen hast."; return; }
+  if (laeuft) return; laeuft = true; $("neu").disabled = true; $("inhalt").classList.add("laedt");
+  try {
+    const r = await fetch(API + "?api=stand&k=" + encodeURIComponent(k), { credentials: "omit" }), d = await r.json();
+    if (!d.ok) { $("meldung").textContent = "Dieser Link ist nicht gültig. Bitte prüfe, ob er vollständig ist."; $("inhalt").hidden = true; da = false; return; }
+    const offen = $("inhalt").querySelector("details")?.open, n = d.n.A + d.n.B, teile = [el("div", "zwei", null, fortschritt(d), verteilung(d))];
+    if (n) teile.push(proTag(d), el("p", "hinweis", "Das ist ein Zwischenstand. Bei wenigen Antworten sind Unterschiede zwischen A und B oft nur Zufall. Beendet die Umfrage erst, wenn die geplante Anzahl erreicht ist, und nicht, weil das Ergebnis gerade passt."), mittelwerte(d), haeufigkeit(d), tabelle(d));
+    teile.push(el("p", "leise", "Stand: " + uhr(d.zeit, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + " Uhr. Die Seite aktualisiert sich jede Minute. Bitte nicht an Teilnehmende weitergeben."));
+    $("tipp").hidden = true; $("inhalt").replaceChildren(...teile); if (offen) $("inhalt").querySelector("details").open = true;
+    $("inhalt").hidden = false; $("meldung").textContent = ""; da = true;
+  } catch (e) { $("meldung").textContent = da ? "Aktualisieren hat nicht geklappt. Du siehst den letzten Stand." : "Laden hat nicht geklappt. Bitte versuch es noch einmal."; }
+  finally { laeuft = false; $("neu").disabled = false; $("inhalt").classList.remove("laedt"); }
+}
+$("neu").onclick = laden; addEventListener("hashchange", laden);
+setInterval(() => { if (!document.hidden) laden(); }, 60000);
+laden();
+</script></body></html>
